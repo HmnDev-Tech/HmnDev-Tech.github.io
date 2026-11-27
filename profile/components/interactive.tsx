@@ -1,65 +1,57 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useState } from "react"
+import { projects } from "../lib/profile"
 
-/** Fades/slides children in once they enter the viewport. */
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("in")
-          io.disconnect()
-        }
-      },
-      { threshold: 0.15 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+const filters = ["All", "Apps", "Tools"] as const
+const palettes = [
+  { name: "Lilac", accent: "#d9ccff", ink: "#38236a" },
+  { name: "Lime", accent: "#d8f694", ink: "#293906" },
+  { name: "Peach", accent: "#ffcfb9", ink: "#682e1b" },
+] as const
+
+export function Palette() {
+  const [selected, setSelected] = useState(0)
+
   return (
-    <div ref={ref} className={`reveal ${className}`} style={{ ["--d" as string]: `${delay}ms` }}>
-      {children}
+    <div className="palette" role="group" aria-label="Page accent">
+      {palettes.map(({ name, accent, ink }, index) => (
+        <button key={name} type="button" aria-label={name} title={name}
+          aria-pressed={selected === index} style={{ background: accent, color: ink }}
+          onClick={() => {
+            setSelected(index)
+            document.documentElement.style.setProperty("--accent", accent)
+            document.documentElement.style.setProperty("--on-accent", ink)
+          }}>
+          {selected === index && <span aria-hidden="true">✓</span>}
+        </button>
+      ))}
     </div>
   )
 }
 
-/** Card whose spotlight gradient follows the pointer. */
-export function SpotlightCard({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  return (
-    <div
-      ref={ref}
-      className={`spotlight ${className}`}
-      onPointerMove={(e) => {
-        const r = ref.current?.getBoundingClientRect()
-        if (!r) return
-        ref.current!.style.setProperty("--mx", `${e.clientX - r.left}px`)
-        ref.current!.style.setProperty("--my", `${e.clientY - r.top}px`)
-      }}
-    >
-      {children}
-    </div>
-  )
-}
+export function Projects() {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All")
 
-/** Live local time in Kazakhstan (Asia/Almaty). */
-export function LocalClock() {
-  const [now, setNow] = useState("")
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Almaty" })
-    const tick = () => setNow(fmt.format(new Date()))
-    tick()
-    const id = setInterval(tick, 15000)
-    return () => clearInterval(id)
-  }, [])
   return (
-    <span className="inline-flex h-10 items-center gap-2 rounded-full bg-surface-2 px-4 font-mono text-xs text-on-surface-variant">
-      <span className="size-2 rounded-full bg-m3-primary" aria-hidden="true" />
-      {now || "--:--"} <span className="opacity-60">Almaty</span>
-    </span>
+    <>
+      <div className="filters" role="group" aria-label="Filter projects">
+        {filters.map((option) => (
+          <button key={option} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)}>
+            {option}
+          </button>
+        ))}
+      </div>
+      <div className="projects" key={filter}>
+        {projects.filter((project) => filter === "All" || project.group === filter).map((project) => (
+          <a key={project.name} href={`https://github.com/HmnDev-Tech/${project.name}`} className="project">
+            <span className="project-mark" aria-hidden="true">{project.mark}</span>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <span className="project-link">Repository</span>
+          </a>
+        ))}
+      </div>
+    </>
   )
 }

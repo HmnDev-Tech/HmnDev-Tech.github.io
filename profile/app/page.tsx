@@ -1,299 +1,118 @@
-import Image from "next/image"
-import { LocalClock, Reveal, SpotlightCard } from "@/components/interactive"
-import { JavaIcon, JavaScriptIcon, KotlinIcon, PythonIcon, TypeScriptIcon } from "@/components/lang-icons"
-import { projects, socials, stack } from "@/lib/profile"
-
-const RING = "HMNDEV-TECH · ANDROID · KOTLIN · COMPOSE · "
-const COOKIE_PATH =
-  "M 200.00 20.00 C 216.53 20.00, 230.31 56.73, 249.59 63.74 C 268.88 70.76, 303.04 51.49, 315.70 62.11 C 328.37 72.74, 315.31 109.73, 325.57 127.50 C 335.83 145.27, 374.39 152.46, 377.27 168.74 C 380.14 185.02, 346.36 204.97, 342.80 225.18 C 339.23 245.39, 364.15 275.68, 355.88 290.00 C 347.62 304.32, 308.92 297.89, 293.20 311.08 C 277.48 324.27, 277.10 363.49, 261.56 369.14 C 246.03 374.80, 220.52 345.00, 200.00 345.00 C 179.48 345.00, 153.97 374.80, 138.44 369.14 C 122.90 363.49, 122.52 324.27, 106.80 311.08 C 91.08 297.89, 52.38 304.32, 44.12 290.00 C 35.85 275.68, 60.77 245.39, 57.20 225.18 C 53.64 204.97, 19.86 185.02, 22.73 168.74 C 25.61 152.46, 64.17 145.27, 74.43 127.50 C 84.69 109.73, 71.63 72.74, 84.30 62.11 C 96.96 51.49, 131.12 70.76, 150.41 63.74 C 169.69 56.73, 183.47 20.00, 200.00 20.00 Z"
-
-function ArrowUpRight() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </svg>
-  )
-}
+import { Palette, Projects } from "../components/interactive"
+import { socials, techStack } from "../lib/profile"
 
 export default function Home() {
   return (
-    <>
-      <header className="sticky top-0 z-50 px-4 pt-4">
-        <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 overflow-hidden rounded-full border border-outline-variant/60 bg-surface/80 px-4 pl-6 backdrop-blur-md">
-          {/* M3 Expressive spinning cookie in header background */}
-          <div className="pointer-events-none absolute -left-6 -top-6 -z-10 size-28 opacity-15" aria-hidden="true">
-            <svg viewBox="0 0 400 400" className="size-full animate-[ring-spin_35s_linear_infinite] fill-yellow-400">
-              <path d={COOKIE_PATH} />
-            </svg>
-          </div>
-
-          <a href="#top" className="text-lg font-extrabold tracking-tight text-yellow-400">
-            hamondev
-          </a>
-          <nav aria-label="Sections" className="ml-auto hidden items-center gap-1 sm:flex">
-            {["about", "me", "projects", "stack", "contact"].map((id) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium capitalize text-on-surface-variant transition-colors hover:bg-surface-2 hover:text-on-surface"
-              >
-                {id === "me" ? "about me" : id}
-              </a>
-            ))}
-          </nav>
-          <div className="ml-auto sm:ml-2">
-            <LocalClock />
-          </div>
-        </div>
+    <div className="shell" id="top">
+      <a href="#content" className="skip">Skip to content</a>
+      <header className="topbar">
+        <a href="#top" className="wordmark"><span aria-hidden="true">✳</span> HmnDev-Tech</a>
+        <nav aria-label="Main navigation">
+          <a href="#development">Development</a>
+          <a href="#tech-stack">Tech stack</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <Palette />
       </header>
 
-      <main id="top">
-        {/* Hero */}
-        <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-16 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:pt-24 overflow-hidden">
-          {/* M3 Expressive spinning cookie shape in hero background */}
-          <div className="pointer-events-none absolute -top-12 -right-16 -z-10 size-[32rem] opacity-10 sm:size-[40rem]" aria-hidden="true">
-            <svg viewBox="0 0 400 400" className="size-full animate-[ring-spin_45s_linear_infinite] fill-yellow-400">
-              <path d={COOKIE_PATH} />
-            </svg>
+      <main id="content">
+        <section className="hero" aria-labelledby="intro">
+          <div className="intro">
+            <p className="label">Android developer</p>
+            <h1 id="intro">hamondev<span>.</span></h1>
+            <p className="summary">I build Android apps and tools, from a Markdown reader to a Shizuku fork.</p>
+            <a className="button primary" href="#projects">Explore projects</a>
           </div>
-          <div className="pointer-events-none absolute -left-32 top-0 -z-10 size-[28rem] rounded-full bg-primary-container/40 blur-3xl" aria-hidden="true" />
-
-          <div>
-            <p className="mb-6 inline-flex rounded-full bg-surface-2 px-4 py-2 text-sm text-on-surface-variant">
-              HmnDev-Tech · Kazakhstan
-            </p>
-            <h1 className="text-[clamp(3.5rem,13vw,9rem)] font-extrabold leading-[0.9] tracking-tighter text-yellow-400">
-              hamon
-              <br />
-              dev
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-on-surface-variant">
-              I like to code, just code… Android apps, Shizuku tooling and Material 3 Expressive interfaces.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="/shevery/"
-                className="inline-flex h-12 items-center gap-2 rounded-[20px] bg-primary-container px-6 font-medium text-on-primary-container transition-[border-radius,transform] duration-300 ease-spring hover:rounded-xl active:scale-[0.97]"
-              >
-                Open Shevery <ArrowUpRight />
-              </a>
-            </div>
-          </div>
-
-          <div className="relative mx-auto aspect-square w-full max-w-sm" aria-hidden="true">
-            <svg viewBox="0 0 200 200" className="ring-text absolute inset-0 size-full animate-[ring-spin_28s_linear_infinite] fill-on-surface-variant font-mono text-[9px] tracking-[0.18em]">
-              <defs>
-                <path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-              </defs>
-              <text>
-                <textPath href="#ring" textLength="548">{RING}</textPath>
-              </text>
+          <div className="portrait">
+            <svg viewBox="0 0 400 400" aria-hidden="true" className="portrait-shape">
+              <path d="M200 17C248 17 251 65 282 75C313 86 355 61 378 104C402 146 360 170 360 200C360 230 401 254 378 296C355 339 313 314 282 325C251 335 248 383 200 383C152 383 149 335 118 325C87 314 45 339 22 296C-2 254 40 230 40 200C40 170-1 146 22 104C45 61 87 86 118 75C149 65 152 17 200 17Z" />
             </svg>
-            <div className="blob floaty absolute inset-[16%] overflow-hidden rounded-full animate-[blob-morph_9s_ease-in-out_infinite] bg-gradient-to-br from-primary-container to-tertiary-container p-2 flex items-center justify-center">
-              <Image
-                src="https://avatars.githubusercontent.com/u/256042304?v=4"
-                alt="hamondev avatar"
-                width={200}
-                height={200}
-                priority
-                className="size-full object-cover rounded-full"
-              />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/avatar.webp" alt="hamondev’s GitHub avatar" width="480" height="480" fetchPriority="high" />
+            <span className="sparkle" aria-hidden="true">✦</span>
           </div>
         </section>
 
-        {/* Marquee */}
-        <div className="overflow-hidden border-y border-outline-variant/50 py-6" aria-hidden="true">
-          <div className="marquee-track flex w-max animate-[marquee_30s_linear_infinite] gap-10 whitespace-nowrap text-4xl font-extrabold tracking-tight text-on-surface/20 sm:text-5xl">
-            {[...stack, ...stack, ...stack, ...stack].map((s, i) => (
-              <span key={i} className="flex items-center gap-10">
-                {s} <span className="text-m3-primary/60">✦</span>
-              </span>
-            ))}
-          </div>
+        <div className="highlights">
+          <section className="featured" aria-labelledby="featured">
+            <div>
+              <p className="label">Featured project</p>
+              <h2 id="featured">Shevery</h2>
+              <p>A Shizuku fork for managing app permissions and running ADB modules on Android.</p>
+              <a className="button dark" href="/shevery/">Visit Shevery</a>
+            </div>
+            <svg viewBox="0 0 160 160" aria-hidden="true" className="feature-shape">
+              <rect x="28" y="28" width="104" height="104" rx="29" transform="rotate(-13 80 80)" />
+              <path d="m57 62 19 18-19 18m29 0h20" />
+            </svg>
+          </section>
+          <figure className="location">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/kazakhstan.svg" width="320" height="180" alt="" />
+            <figcaption><span className="label">Based in</span><strong>Kazakhstan</strong></figcaption>
+          </figure>
         </div>
 
-        {/* 01 / about (Focus, Design) */}
-        <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-          <Reveal>
-            <p className="font-mono text-sm text-m3-primary">01 / about</p>
-            <h2 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-              Code first. Polish second. Coffee optional.
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {[
-              ["Focus", "Android, Shizuku-based tooling, Jetpack Compose UIs"],
-              ["Design", "Material 3 Expressive: springy shapes, bold type, real motion"],
-            ].map(([k, v], i) => (
-              <Reveal key={k} delay={i * 90}>
-                <div className="h-full rounded-2xl bg-surface-2 p-7 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-3 border border-outline-variant/30">
-                  <p className="font-mono text-xs uppercase tracking-widest text-yellow-400 font-semibold">{k}</p>
-                  <p className="mt-3 text-lg font-medium leading-relaxed">{v}</p>
+        <section className="development" aria-labelledby="development">
+          <h2 id="development">What I develop</h2>
+          <div>
+            <p>I build Android apps in Kotlin and Jetpack Compose. On Shevery I work on the manager and the screens people use to authorize apps, run ADB modules, and work in the shell.</p>
+            <p>I also build apps for everyday jobs on a phone, like finding a dismissed notification or reading a Markdown document with equations.</p>
+          </div>
+        </section>
+
+        <section className="stack-section" id="tech-stack" aria-labelledby="stack-heading">
+          <h2 id="stack-heading">Tech stack</h2>
+          <div className="stack-list">
+            {techStack.map(({ language, description, sources }) => (
+              <article className="stack-row" key={language}>
+                <h3>{language}</h3>
+                <div>
+                  <p>{description}</p>
+                  <ul className="stack-sources">
+                    {sources.map(({ label, path }) => (
+                      <li key={path}><a href={`https://github.com/HmnDev-Tech/${path}`}>{label}</a></li>
+                    ))}
+                  </ul>
                 </div>
-              </Reveal>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* 02 / about me (Country, City, Languages, Programming Stack with official SVGs, no emojis) */}
-        <section id="me" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <Reveal>
-            <p className="font-mono text-sm text-yellow-400">02 / about me</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Developer Profile &amp; Location
-            </h2>
-          </Reveal>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            <Reveal delay={0}>
-              <div className="h-full rounded-2xl bg-surface-2 p-6 border border-outline-variant/40 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-3">
-                <p className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">Country</p>
-                <div className="mt-3">
-                  <span className="text-2xl font-bold text-on-surface tracking-tight">Kazakhstan</span>
-                  <p className="mt-1 font-mono text-xs text-on-surface-variant">Central Asia</p>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <div className="h-full rounded-2xl bg-surface-2 p-6 border border-outline-variant/40 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-3">
-                <p className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">City</p>
-                <div className="mt-3">
-                  <span className="text-2xl font-bold text-on-surface tracking-tight">Almaty</span>
-                  <p className="mt-1 font-mono text-xs text-on-surface-variant">Timezone UTC+5</p>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={160}>
-              <div className="h-full rounded-2xl bg-surface-2 p-6 border border-outline-variant/40 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-3">
-                <p className="font-mono text-xs uppercase tracking-widest text-on-surface-variant">Languages</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {["English", "Qazaqsha", "Русский"].map((lang) => (
-                    <span key={lang} className="rounded-full bg-surface-3 px-3.5 py-1.5 font-medium text-xs text-on-surface">
-                      {lang}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Programming Languages Stack with official SVGs */}
-          <Reveal delay={240} className="mt-4">
-            <div className="rounded-2xl bg-surface-2 p-6 border border-outline-variant/40">
-              <p className="font-mono text-xs uppercase tracking-widest text-yellow-400 font-semibold">Programming Stack</p>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-                {[
-                  { name: "Kotlin", Icon: KotlinIcon },
-                  { name: "TypeScript", Icon: TypeScriptIcon },
-                  { name: "JavaScript", Icon: JavaScriptIcon },
-                  { name: "Python", Icon: PythonIcon },
-                  { name: "Java", Icon: JavaIcon },
-                ].map(({ name, Icon }) => (
-                  <div
-                    key={name}
-                    className="flex items-center gap-3 rounded-xl bg-surface-3 p-3.5 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-4"
-                  >
-                    <Icon className="size-6 shrink-0" />
-                    <span className="font-bold text-sm text-on-surface tracking-tight">{name}</span>
-                  </div>
-                ))}
-              </div>
+        <section className="project-stories" aria-labelledby="apps-in-depth">
+          <h2 id="apps-in-depth">Two apps, up close</h2>
+          <article className="story">
+            <span className="story-symbol" aria-hidden="true">◷</span>
+            <div>
+              <h3>Chronics</h3>
+              <p>Android notifications disappear from the shade. Chronics keeps a separate, searchable journal on your phone. You can filter by app or keyword, pin entries, and export the archive as text or JSON.</p>
+              <p>Capture, search, and export work offline. The app can also mask common sensitive patterns, including one-time codes.</p>
+              <a href="https://github.com/HmnDev-Tech/chronics">Chronics source and releases</a>
             </div>
-          </Reveal>
-        </section>
-
-        {/* 03 / projects (Only public repositories) */}
-        <section id="projects" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-          <Reveal>
-            <p className="font-mono text-sm text-m3-primary">03 / projects</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Things I build</h2>
-          </Reveal>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {projects.map((p, i) => (
-              <li key={p.name} className={p.featured ? "md:col-span-2 md:row-span-2" : ""}>
-                <Reveal delay={(i % 3) * 80} className="h-full">
-                  <SpotlightCard className="h-full rounded-2xl bg-surface-2 border border-outline-variant/40 transition-[border-radius,background-color] duration-300 ease-spring hover:rounded-sm hover:bg-surface-3">
-                    <a
-                      href={p.href}
-                      {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex h-full min-h-48 flex-col justify-between gap-8 p-6 sm:p-8"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <h3 className={`font-bold tracking-tight text-on-surface group-hover:text-yellow-400 transition-colors ${p.featured ? "text-4xl sm:text-5xl" : "text-2xl"}`}>
-                            {p.name}
-                          </h3>
-                          <span className="mt-1 text-on-surface-variant transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                            <ArrowUpRight />
-                          </span>
-                        </div>
-                        <p className="mt-4 max-w-xl text-on-surface-variant leading-relaxed">{p.blurb}</p>
-                      </div>
-                      <ul className="flex flex-wrap gap-2">
-                        {p.tags.map((t) => (
-                          <li key={t} className="rounded-full bg-surface-4 px-3 py-1 font-mono text-xs text-on-surface-variant">
-                            {t}
-                          </li>
-                        ))}
-                      </ul>
-                    </a>
-                  </SpotlightCard>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 04 / stack */}
-        <section id="stack" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-          <Reveal>
-            <p className="font-mono text-sm text-m3-primary">04 / stack</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Tools of the trade</h2>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {stack.map((s, i) => (
-                <li
-                  key={s}
-                  className={`rounded-full px-5 py-3 text-lg font-semibold transition-[border-radius,transform] duration-300 ease-spring hover:rounded-xl active:scale-[0.97] ${i % 3 === 0 ? "bg-primary-container text-on-primary-container" : i % 3 === 1 ? "bg-tertiary-container text-on-tertiary-container" : "bg-surface-3"}`}
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-
-        {/* 05 / contact */}
-        <section id="contact" className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6">
-          <Reveal>
-            <div className="rounded-[48px] bg-primary-container p-8 sm:p-14">
-              <p className="font-mono text-sm text-on-primary-container/70">05 / contact</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-on-primary-container sm:text-6xl">Say hi.</h2>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ backgroundColor: s.bg, color: s.fg }}
-                    className="inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold transition-[border-radius,transform] duration-300 ease-spring hover:rounded-xl active:scale-[0.97]"
-                  >
-                    {s.label} <ArrowUpRight />
-                  </a>
-                ))}
-              </div>
+          </article>
+          <article className="story">
+            <span className="story-symbol" aria-hidden="true">▤</span>
+            <div>
+              <h3>Folio Reader</h3>
+              <p>Open Markdown from Android’s file picker and read by page or by scrolling. A Rust parser builds the table of contents and indexes equations. KaTeX handles the math rendering.</p>
+              <p>The reader lets you adjust type size and line spacing, jump between headings, and copy the LaTeX source of an equation.</p>
+              <a href="https://github.com/HmnDev-Tech/folio-reader">Folio Reader source</a>
             </div>
-          </Reveal>
+          </article>
+        </section>
+
+        <section className="work" id="projects">
+          <h2>Projects</h2>
+          <Projects />
         </section>
       </main>
 
-      <footer className="border-t border-outline-variant/50 py-8 text-center text-sm text-on-surface-variant font-mono">
-        © {new Date().getFullYear()} hamondev · HmnDev-Tech
+      <footer id="contact">
+        <div><h2>Contact</h2><p>For a bug or feature request, open an issue in the relevant project.</p></div>
+        <nav aria-label="Social profiles">{socials.map((social) => <a key={social.label} className="button" href={social.href}>{social.label}</a>)}</nav>
       </footer>
-    </>
+    </div>
   )
 }

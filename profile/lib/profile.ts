@@ -1,71 +1,63 @@
-export type Social = { label: string; href: string; bg: string; fg: string }
-
-export const socials: Social[] = [
-  { label: "GitHub", href: "https://github.com/HmnDev-Tech", bg: "#f0f1f6", fg: "#070916" },
-  { label: "Telegram", href: "https://t.me/hmndevtech", bg: "#1a76ab", fg: "#ffffff" },
-  { label: "Reddit", href: "https://www.reddit.com/u/HamonTech_official", bg: "#c43a00", fg: "#ffffff" },
-  { label: "X / Twitter", href: "https://x.com/hamon73507", bg: "#1c2033", fg: "#f0f1f6" },
+export const socials = [
+  { label: "GitHub", href: "https://github.com/HmnDev-Tech" },
+  { label: "Telegram", href: "https://t.me/hmndevtech" },
+  { label: "Reddit", href: "https://www.reddit.com/u/HamonTech_official" },
+  { label: "X", href: "https://x.com/hamon73507" },
 ]
 
-export type Project = {
-  name: string
-  blurb: string
-  href: string
-  tags: string[]
-  featured?: boolean
-}
-
-// Only verified public repositories
-export const projects: Project[] = [
-  {
-    name: "Shevery",
-    blurb:
-      "Modernized Shizuku fork for Android 17 with a Jetpack Compose manager, Comput AI shell planner, Device Owner support and ADB modules.",
-    href: "/shevery/",
-    tags: ["Android", "Kotlin", "Material 3 Expressive"],
-    featured: true,
-  },
-  {
-    name: "BLE-Droid",
-    blurb: "Advanced BLE app built with Material 3 Expressive and Jetpack Compose.",
-    href: "https://github.com/HmnDev-Tech/BLE-Droid",
-    tags: ["Android", "Compose", "BLE"],
-  },
-  {
-    name: "ShizuConfigs",
-    blurb: "Official Shevery module that can monitor and create configs.",
-    href: "https://github.com/HmnDev-Tech/ShizuConfigs",
-    tags: ["Shevery", "Modules"],
-  },
-  {
-    name: "BPatch",
-    blurb: "The modernized Android rooting app with Jetpack Compose, APatch Fork.",
-    href: "https://github.com/HmnDev-Tech/BPatch",
-    tags: ["Root", "APatch", "Compose"],
-  },
-  {
-    name: "Overcast-Next",
-    blurb: "Weather is also Essential — sleek weather app.",
-    href: "https://github.com/HmnDev-Tech/Overcast-Next",
-    tags: ["Weather", "Kotlin", "Compose"],
-  },
-  {
-    name: "essentials",
-    blurb: "Essential tools and mods for Android nerds.",
-    href: "https://github.com/HmnDev-Tech/essentials",
-    tags: ["Android", "Mods", "Tools"],
-  },
+export const projects = [
+  { name: "Chronics", mark: "◷", group: "Apps", description: "A local Android notification archive with full-text search, filters and export." },
+  { name: "folio-reader", mark: "▤", group: "Apps", description: "An Android reader for Markdown files." },
+  { name: "Obtainmond", mark: "↓", group: "Tools", description: "Get Android app updates directly from their sources." },
+  { name: "BLE-Droid", mark: "ᛒ", group: "Tools", description: "Explore Bluetooth Low Energy devices from Android." },
+  { name: "ShizuConfigs", mark: "⌘", group: "Tools", description: "A Shevery module for monitoring and creating configuration files." },
+  { name: "Shevery-API", mark: "{}", group: "Tools", description: "The public API repository for Shevery." },
 ]
 
-export const stack = [
-  "Kotlin",
-  "Java",
-  "TypeScript",
-  "JavaScript",
-  "Python",
-  "Android",
-  "Jetpack Compose",
-  "Material 3 Expressive",
-  "Shizuku",
-  "Next.js",
+export const techStack = [
+  {
+    language: "Kotlin",
+    description: "My primary language for Android development. I use Jetpack Compose for the Shevery manager, the Chronics notification journal, and the BLE-Droid interface.",
+    sources: [
+      { label: "Shevery", path: "shevery/tree/main/manager" },
+      { label: "Chronics", path: "chronics/tree/main/app" },
+      { label: "BLE-Droid", path: "BLE-Droid/tree/main/app" },
+    ],
+  },
+  {
+    language: "Java",
+    description: "I use Java in Shevery-API for the client library that Android apps use to connect to the Shevery service.",
+    sources: [{ label: "Shevery-API", path: "Shevery-API/tree/main/api" }],
+  },
+  {
+    language: "Rust",
+    description: "In Folio Reader, a Rust parser extracts headings and equations from Markdown. The Android app calls the parser through JNI.",
+    sources: [{ label: "Folio Reader", path: "folio-reader/tree/main/rust-core" }],
+  },
+  {
+    language: "TypeScript",
+    description: "The profile and Shevery websites use TypeScript with React and Next.js.",
+    sources: [{ label: "Website source", path: "HmnDev-Tech.github.io" }],
+  },
+  {
+    language: "JavaScript",
+    description: "I use JavaScript for the browser interfaces shipped with the ShizuConfigs and How-App-Coded modules.",
+    sources: [
+      { label: "ShizuConfigs", path: "ShizuConfigs/tree/main/webui" },
+      { label: "How-App-Coded", path: "How-App-Coded/tree/main/webui" },
+    ],
+  },
+  {
+    language: "Shell",
+    description: "ShizuConfigs and How-App-Coded use shell scripts for actions launched from the Shevery module manager.",
+    sources: [
+      { label: "ShizuConfigs action", path: "ShizuConfigs/blob/main/action.sh" },
+      { label: "How-App-Coded action", path: "How-App-Coded/blob/main/action.sh" },
+    ],
+  },
+  {
+    language: "Go",
+    description: "Shevery uses Go to automate issue triage on GitHub.",
+    sources: [{ label: "Shevery triage tool", path: "shevery/tree/main/.github/actions/ai-triage-bot" }],
+  },
 ]
