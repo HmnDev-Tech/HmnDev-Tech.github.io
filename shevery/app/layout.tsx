@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "Manage Shizuku app access, install ADB modules, and run shell commands with Shevery.",
 }
 
-export const viewport: Viewport = { themeColor: "#191625" }
+export const viewport: Viewport = { themeColor: "#171720" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>
+  return <html lang="en"><body id="top">{children}</body></html>
 }
