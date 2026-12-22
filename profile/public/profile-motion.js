@@ -25,6 +25,7 @@ const projects=[
 ['BLE-Droid','BLE-Droid','Tools','#c1edf0','Explore nearby Bluetooth Low Energy devices.','Browse Bluetooth Low Energy devices from an Android interface built with Jetpack Compose.'],
 ['ShizuConfigs','ShizuConfigs','Modules','#ffdfed','Create and monitor configuration files inside Shevery.','A Shevery module with a web interface and shell actions.'],
 ['Shevery API','Shevery-API','Modules','#e6e4dc','Connect Android apps to the Shevery service.','Explore the Java client library and its integration with the Shevery service.']]
+const landingPages={shevery:'/shevery/',chronics:'/chronics/',Obtainmond:'/obtainmond/'}
 const dialog=q('dialog')
 function render(type){
 q('.filters').replaceChildren()
@@ -34,7 +35,7 @@ for(let [name,r,group,color,desc,more] of projects){
 if(type!=='All'&&type!==group)continue
 let b=document.createElement('button'),img=logos[r]?'<img class=logo alt="" src="'+logos[r]+'">':'<strong>'+(r==='Shevery-API'?'Java library':'Shevery module')+'</strong>'
 b.style.setProperty('--tone',color);b.className='project';b.style.setProperty('--project-name','project-'+r);b.style.setProperty('--i',q('#grid').children.length);b.innerHTML='<div class=row>'+img+'<span class=round>'+svg('arrow')+'</span></div><h3>'+name+'</h3><p>'+desc+'</p>'
-b.onclick=()=>{q('#icon').innerHTML=img;q('#title').textContent=name;q('dialog p').textContent=more;q('dialog .actions').innerHTML='<a class="pill primary" href="'+root+r+'">GitHub '+svg('arrow')+'</a>'+(r==='shevery'?'<a class=pill href="https://hmndev-tech.github.io/shevery/">Visit Shevery</a>':'')+(logos[r]?'<a class=pill href="'+root+r+'/blob/HEAD/'+(r==='shevery'?'manager':'app')+'/src/main/res/mipmap-anydpi-v26/ic_launcher.xml">Icon XML</a>':'');openProject(b)}
+b.onclick=()=>{q('#icon').innerHTML=img;q('#title').textContent=name;q('dialog p').textContent=more;q('dialog .actions').innerHTML='<a class="pill primary" href="'+root+r+'">GitHub '+svg('arrow')+'</a>'+(landingPages[r]?'<a class=pill href="'+landingPages[r]+'">Visit '+name+'</a>':'')+(logos[r]?'<a class=pill href="'+root+r+'/blob/HEAD/'+(r==='shevery'?'manager':'app')+'/src/main/res/mipmap-anydpi-v26/ic_launcher.xml">Icon XML</a>':'');openProject(b)}
 q('#grid').append(b);if(!document.documentElement.classList.contains('filtering'))watch(b)
 }}
 dialog.onclick=e=>{if(e.target===dialog&&(e.clientY<dialog.getBoundingClientRect().top||e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY>dialog.getBoundingClientRect().bottom))closeProject()}
